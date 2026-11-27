@@ -1,0 +1,30 @@
+{
+	"get_account": {
+		"method": "GET",
+		"path": "/v1/account"
+	},
+	"list_lookups": {
+		"method": "GET",
+		"path": "/v1/lookups"
+	},
+	"get_lookup": {
+		"method": "GET",
+		"path": "/v1/lookups/:id"
+	},
+	"lookup_email": {
+		"method": "POST",
+		"path": "/v1/lookups/email"
+	},
+	"find_email": {
+		"method": "POST",
+		"path": "/v1/lookups/find"
+	},
+	"find_email_by_linkedin": {
+		"method": "POST",
+		"path": "/v1/lookups/find-by-linkedin"
+	},
+	"verify_email": {
+		"method": "POST",
+		"path": "/v1/lookups/verify"
+	}
+}

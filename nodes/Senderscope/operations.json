@@ -1,0 +1,174 @@
+[
+	{
+		"name": "find_email",
+		"title": "Find a work email by name",
+		"description": "Finds a person's work email from their full name and company domain and checks it for deliverability. Returns the email with the profile and company. Uses one Senderscope credit only when it returns a result; nothing found costs nothing.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"name": {
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 120,
+					"description": "Full name, like Jane Doe"
+				},
+				"domain": {
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 253,
+					"description": "Company website or domain, like acme.com"
+				}
+			},
+			"required": ["name", "domain"],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Find a work email by name",
+			"readOnlyHint": false,
+			"destructiveHint": false,
+			"idempotentHint": false,
+			"openWorldHint": true
+		}
+	},
+	{
+		"name": "find_email_by_linkedin",
+		"title": "Find a work email by LinkedIn",
+		"description": "Finds a person's work email from a LinkedIn profile URL and checks it for deliverability. Returns the email with the profile and company. Uses one Senderscope credit only when it returns a result; nothing found costs nothing.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"linkedin": {
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 300,
+					"description": "LinkedIn profile URL, like https://www.linkedin.com/in/jane-doe"
+				}
+			},
+			"required": ["linkedin"],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Find a work email by LinkedIn",
+			"readOnlyHint": false,
+			"destructiveHint": false,
+			"idempotentHint": false,
+			"openWorldHint": true
+		}
+	},
+	{
+		"name": "get_account",
+		"title": "Get account",
+		"description": "Returns the connected Senderscope account: email, plan, credits left, the largest CSV the plan takes and whether the API key REST API is included.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {},
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Get account",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "get_lookup",
+		"title": "Get a past lookup",
+		"description": "Returns the full saved result of one past lookup by its ID. Free: no new lookup is run.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"id": {
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 64,
+					"description": "Lookup ID from Get Many or a lookup result"
+				}
+			},
+			"required": ["id"],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Get a past lookup",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "list_lookups",
+		"title": "List recent lookups",
+		"description": "Lists the account's most recent lookups from any source (website, API, assistant, workflow, CSV): ID, type, what was looked up, whether something was found and credits used. Free.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"limit": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 50,
+					"description": "How many, newest first (default 20)"
+				}
+			},
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "List recent lookups",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "lookup_email",
+		"title": "Reverse email lookup",
+		"description": "Looks up the professional profile behind a work email: name, job title, seniority, department, location, LinkedIn, company (name, domain, industry, size) and whether the address is deliverable. Personal webmail addresses get deliverability only. Uses one Senderscope credit only when it returns a result; nothing found costs nothing.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"email": {
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 254,
+					"description": "The email address, like jane@acme.com"
+				}
+			},
+			"required": ["email"],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Reverse email lookup",
+			"readOnlyHint": false,
+			"destructiveHint": false,
+			"idempotentHint": false,
+			"openWorldHint": true
+		}
+	},
+	{
+		"name": "verify_email",
+		"title": "Verify an email",
+		"description": "Checks whether an email address is deliverable: status (deliverable, undeliverable, accept-all, risky), confidence, mail provider, role or personal address, and the domain's SPF and DMARC. Uses one Senderscope credit only when it returns a result; nothing found costs nothing.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"email": {
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 254,
+					"description": "The email address to check"
+				}
+			},
+			"required": ["email"],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Verify an email",
+			"readOnlyHint": false,
+			"destructiveHint": false,
+			"idempotentHint": false,
+			"openWorldHint": true
+		}
+	}
+]
